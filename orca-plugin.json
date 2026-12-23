@@ -1,0 +1,66 @@
+{
+  "manifestVersion": 2,
+  "id": "baizhi",
+  "name": "白纸",
+  "version": "1.0.0",
+  "description": "极简空白隔离对话空间：零系统提示、零工具、零跨会话记忆，支持本地持久化、独立制品库与 Markdown 交接导出。",
+  "author": {
+    "name": "yz6214589-hash",
+    "url": "https://github.com/yz6214589-hash"
+  },
+  "repository": "https://github.com/yz6214589-hash/baizhi",
+  "homepage": "https://github.com/yz6214589-hash/baizhi",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "cover": {
+    "path": "media/cover.png",
+    "alt": "白纸 Orca 插件封面：极简空白隔离对话空间，支持零工具对话、Pi 通用模型发现、独立制品库与 Markdown 交接导出"
+  },
+  "screenshots": [
+    {
+      "path": "media/screenshot-blank.png",
+      "caption": "空白初始态：自由选择 Harness 与模型，支持 Pi 通用发现与自定义模型过滤",
+      "alt": "白纸插件空白初始态界面，展示 Harness 与模型选择器以及极简白纸空态提示"
+    },
+    {
+      "path": "media/screenshot-chat.png",
+      "caption": "隔离对话态：锁定会话模型路由，底栏一键「生成制品」沉淀讨论要点",
+      "alt": "白纸插件对话界面，展示隔离多轮对话、只读模型胶囊与输入框底栏的生成制品和发送按钮"
+    },
+    {
+      "path": "media/screenshot-library.png",
+      "caption": "独立制品库：删除会话不影响已保存制品，支持一键复制上下文与导出 Markdown",
+      "alt": "白纸插件独立制品库与交接预览浮层界面，展示目标、已确定事项、选中原文以及复制上下文和下载按钮"
+    }
+  ],
+  "engines": {
+    "orca": ">=1.4.291"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.mjs",
+  "contributes": {
+    "panels": [
+      {
+        "id": "baizhi",
+        "title": "白纸",
+        "icon": {
+          "path": "M12 3Q12 12 3 12Q12 12 12 21Q12 12 21 12Q12 12 12 3Z",
+          "viewBox": "0 0 24 24",
+          "mode": "stroke"
+        },
+        "entry": "src/index.html",
+        "ui": "html",
+        "whenHidden": "keep"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "secrets:own"
+    }
+  ]
+}
